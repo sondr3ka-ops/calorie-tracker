@@ -24,7 +24,7 @@ jobs:
         run: |
           PACKAGE=""
           if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
-            PACKAGE="$(git diff-tree --no-commit-id --name-only -r "${GITHUB_SHA}" | grep -Ei '^release-assets/.*alpha[0-9]+(_[0-9]+)?[^/]*\.zip$' | head -n 1)"
+            PACKAGE="$(git show --format= --name-only "${GITHUB_SHA}" | grep -Ei '^release-assets/.*alpha[0-9]+(_[0-9]+)?[^/]*\.zip$' | head -n 1 || true)"
           fi
 
           if [ -z "$PACKAGE" ]; then
@@ -44,6 +44,8 @@ jobs:
             exit 1
           fi
 
+          echo "Found package: $PACKAGE"
+          echo "Publishing version: $VERSION"
           echo "package=$PACKAGE" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "filename=$FILENAME" >> "$GITHUB_OUTPUT"
