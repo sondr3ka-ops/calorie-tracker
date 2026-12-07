@@ -1,4 +1,4 @@
-# Daily Nutrition Tracker — 4.0.0-alpha16
+# Daily Nutrition Tracker — 4.0.0-alpha17
 
 A Windows desktop calorie and nutrition tracker built with Python and PySide6.
 
@@ -11,11 +11,13 @@ A Windows desktop calorie and nutrition tracker built with Python and PySide6.
 - Garmin Connect integration for steps and active calories
 - GitHub Releases updater
 
-## Alpha16 fixes
-- Separates the calorie rings and macro bars into two vertically stacked cards, preventing overlap with Garmin activity information.
-- Makes the Dashboard vertically scrollable when the app window is too short to display all sections.
-- Corrects literal backslash-n characters in meal and recipe descriptions to real line breaks.
-- Carries forward resizable meal panels, recipe identity in diary entries, and resizable Food Database columns.
+## Alpha17 changes
+- Combined Open Food Facts brand discovery and product search into one workflow.
+- Free-text search accepts any product or brand, even when it is absent from the suggestion list.
+- Selecting or double-clicking a brand suggestion browses that brand's products.
+- Product result columns can be resized by dragging the headers.
+- Product names, brands and categories wrap instead of being silently truncated, and full cell values are available as tooltips.
+- The product-results window uses more of the available screen.
 
 ## Installation
 1. Download the ZIP from the [GitHub Releases page](https://github.com/sondr3ka-ops/calorie-tracker/releases).
@@ -25,7 +27,4 @@ A Windows desktop calorie and nutrition tracker built with Python and PySide6.
 5. Run `run_tracker.bat`.
 
 ## Privacy
-Never commit `calorie_tracker.db`, `garmin_api_key.dpapi`, or personal meal photos. These files are local private data and are excluded from releases.
-
-## Verification
-Python syntax compilation and ZIP-content checks passed. PySide6 was not installed in the build environment, so the Windows GUI and live Garmin sync require testing on Windows.
+Never commit `calorie_tracker.db`, `garmin_api_key.dpapi`, or personal meal photos. These files are excluded from release packages.
