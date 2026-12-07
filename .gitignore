@@ -1,0 +1,13 @@
+# Personal application data — never commit
+calorie_tracker.db
+calorie_tracker.db-wal
+calorie_tracker.db-shm
+garmin_api_key.dpapi
+meal_photos/
+*.dpapi
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
