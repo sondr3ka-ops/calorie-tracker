@@ -1,9 +1,12 @@
-name: Publish release asset
+name: Publish Alpha14.1 release
 
 on:
   push:
-    tags:
-      - "v4.0.0-alpha*"
+    branches:
+      - main
+    paths:
+      - "release-assets/calorie_tracker_v4_0_0_alpha14_1_layout_fix.zip"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,14 +15,20 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out tagged source
+      - name: Check out repository
         uses: actions/checkout@v4
-      - name: Publish install ZIP
+
+      - name: Create or update Alpha14.1 release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test -f release-assets/calorie_tracker_v4_0_0_alpha14_1_layout_fix.zip
-          gh release create "$GITHUB_REF_NAME" \
-            release-assets/calorie_tracker_v4_0_0_alpha14_1_layout_fix.zip \
-            --title "Calorie Tracker 4.0.0 Alpha14.1" \
-            --notes-file readme.md
+          TAG="v4.0.0-alpha14.1"
+          PACKAGE="release-assets/calorie_tracker_v4_0_0_alpha14_1_layout_fix.zip"
+          test -f "$PACKAGE"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$PACKAGE" --clobber
+          else
+            gh release create "$TAG" "$PACKAGE" \
+              --title "Calorie Tracker 4.0.0 Alpha14.1" \
+              --notes-file README.md
+          fi
