@@ -1,11 +1,11 @@
-name: Publish Alpha18 release
+name: Publish Alpha19 release
 
 on:
   push:
     branches:
       - main
     paths:
-      - "release-assets/*alpha18*.zip"
+      - "release-assets/*alpha19*.zip"
   workflow_dispatch:
 
 permissions:
@@ -18,19 +18,19 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Create or update Alpha18 release
+      - name: Create or update Alpha19 release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v4.0.0-alpha18"
-          PACKAGE="$(find release-assets -maxdepth 1 -type f -iname '*alpha18*.zip' -print -quit)"
+          TAG="v4.0.0-alpha19"
+          PACKAGE="$(find release-assets -maxdepth 1 -type f -iname '*alpha19*.zip' -print -quit)"
           test -n "$PACKAGE"
-          cp "$PACKAGE" /tmp/calorie_tracker_v4_0_0_alpha18_compact_dashboard.zip
-          ASSET="/tmp/calorie_tracker_v4_0_0_alpha18_compact_dashboard.zip"
+          cp "$PACKAGE" /tmp/calorie_tracker_v4_0_0_alpha19_food_database_statistics.zip
+          ASSET="/tmp/calorie_tracker_v4_0_0_alpha19_food_database_statistics.zip"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$ASSET" --clobber
           else
             gh release create "$TAG" "$ASSET" \
-              --title "Calorie Tracker 4.0.0 Alpha18" \
+              --title "Calorie Tracker 4.0.0 Alpha19" \
               --notes-file readme.md
           fi
