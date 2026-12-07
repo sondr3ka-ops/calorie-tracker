@@ -1,9 +1,7 @@
-# Alpha14.1 release package
+# Alpha15 release package
 
-Upload the following file to this folder from GitHub's web interface:
+Upload `calorie_tracker_v4_0_0_alpha15_updater_compat.zip` to this folder using GitHub's **Add file → Upload files** action.
 
-`calorie_tracker_v4_0_0_alpha14_1_layout_fix.zip`
+After the ZIP is committed to `main`, the **Publish Alpha15 release** workflow creates or updates the `v4.0.0-alpha15` release and attaches a cleanly named install ZIP.
 
-Once the ZIP is committed to `main`, the **Publish Alpha14.1 release** GitHub Actions workflow will create or update the `v4.0.0-alpha14.1` release and attach the ZIP as the installable release asset.
-
-The package should contain only the application files. Never upload `calorie_tracker.db`, `garmin_api_key.dpapi`, or personal meal photos.
+The ZIP must contain application files only. Never upload `calorie_tracker.db`, `garmin_api_key.dpapi`, or personal meal photos.
