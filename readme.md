@@ -1,4 +1,4 @@
-# Daily Nutrition Tracker — 4.0.0-alpha17
+# Daily Nutrition Tracker — 4.0.0-alpha18
 
 A Windows desktop calorie and nutrition tracker built with Python and PySide6.
 
@@ -11,13 +11,11 @@ A Windows desktop calorie and nutrition tracker built with Python and PySide6.
 - Garmin Connect integration for steps and active calories
 - GitHub Releases updater
 
-## Alpha17 changes
-- Combined Open Food Facts brand discovery and product search into one workflow.
-- Free-text search accepts any product or brand, even when it is absent from the suggestion list.
-- Selecting or double-clicking a brand suggestion browses that brand's products.
-- Product result columns can be resized by dragging the headers.
-- Product names, brands and categories wrap instead of being silently truncated, and full cell values are available as tooltips.
-- The product-results window uses more of the available screen.
+## Alpha18 changes
+- Removes unnecessary outer Dashboard scrolling on standard maximized desktop displays.
+- Uses a compact vertical layout so Energy Summary, macro bars, Garmin activity, all four meal cards and Quick Add fit more comfortably on screen.
+- Reduces unnecessary padding and blank lines in meal summaries while retaining resizable meal splitters and expandable details.
+- Carries forward Alpha17 Open Food Facts free-text product/brand search and resizable product results.
 
 ## Installation
 1. Download the ZIP from the [GitHub Releases page](https://github.com/sondr3ka-ops/calorie-tracker/releases).
