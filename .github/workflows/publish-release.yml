@@ -6,7 +6,6 @@ on:
       - main
     paths:
       - "release-assets/*alpha15*.zip"
-      - ".github/workflows/publish-release.yml"
   workflow_dispatch:
 
 permissions:
