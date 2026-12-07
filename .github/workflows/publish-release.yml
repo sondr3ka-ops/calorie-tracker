@@ -29,20 +29,7 @@ jobs:
           fi
 
           if [ -z "$PACKAGE" ]; then
-            BEST_MAJOR=-1
-            BEST_MINOR=-1
-            while IFS= read -r CANDIDATE; do
-              BASE="$(basename "$CANDIDATE")"
-              if [[ "$BASE" =~ alpha([0-9]+)(_([0-9]+))? ]]; then
-                MAJOR="${BASH_REMATCH[1]}"
-                MINOR="${BASH_REMATCH[3]:-0}"
-                if (( MAJOR > BEST_MAJOR || (MAJOR == BEST_MAJOR && MINOR > BEST_MINOR) )); then
-                  BEST_MAJOR="$MAJOR"
-                  BEST_MINOR="$MINOR"
-                  PACKAGE="$CANDIDATE"
-                fi
-              fi
-            done < <(find release-assets -maxdepth 1 -type f -iname '*.zip' -print)
+            PACKAGE="release-assets/calorie_tracker_v4_0_0_alpha24_food_diary_dashboard_progress.zip"
           fi
 
           if [ -z "$PACKAGE" ]; then
