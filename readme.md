@@ -1,4 +1,4 @@
-# Daily Nutrition Tracker — 4.0.0-alpha19
+# Daily Nutrition Tracker — 4.0.0-alpha20
 
 A Windows desktop calorie and nutrition tracker built with Python and PySide6.
 
@@ -6,29 +6,26 @@ A Windows desktop calorie and nutrition tracker built with Python and PySide6.
 - Daily calorie and macro tracking with Energy Summary
 - Food Diary with Breakfast, Lunch, Dinner and Snack
 - Local food database, favourites and Matvaretabellen import
-- Open Food Facts product and brand search directly from Food Database
+- Open Food Facts product and brand search and multi-import
 - Saved meals and recipe library with per-serving nutrition
 - Weight tracking, progress charts and statistics
 - Shopping list
 - Garmin Connect integration for steps and active calories
 - GitHub Releases updater
 
-## Alpha19 changes
+## Alpha20 changes
 
-### Open Food Facts inside Food Database
-- Search for any product or brand from the Food Database page without switching to the separate Brands page.
-- Search accepts free text even when the brand is not in the suggestion list.
-- Browse brand suggestions or enter a product name directly.
-- Filter loaded products by name/brand and category, select multiple products, and import them into the local food database.
-- Imported products immediately become available in the local Food Database table and Quick Add.
-- Food Database columns remain resizable, long values have tooltips, and rows resize to display wrapped text.
+### Food Database autocomplete
+- Clicking the local Food Database search field opens a suggestion dropdown immediately.
+- Suggestions combine local foods and online Open Food Facts products with clear source labels.
+- Suggestions update as you type; online lookup runs in the background so the GUI remains responsive.
+- Selecting a local suggestion filters and highlights it in the food table.
+- Selecting an online suggestion opens its product results for review and import.
+- Manual Open Food Facts search remains available if autocomplete suggestions cannot be retrieved.
 
-### Statistics overhaul
-- Select a 7-, 30- or 90-day period ending on the currently selected diary date.
-- See average calories, protein, carbs and fat per day with at least one diary entry.
-- See the number of diary days and how many logged days were within 90–110% of the calorie target.
-- View daily calorie bars with a reference line for the calorie goal; days without diary entries are left blank rather than treated as zero-intake days.
-- View the weight trend against the saved weight goal, plus latest weigh-in and weight change for the selected period.
+### Version hover and changelog
+- Hover over the sidebar version number to see a short summary of the current release.
+- Click the version number to open the complete in-app changelog, including Alpha14.1 through Alpha20.
 
 ## Installation
 1. Download the ZIP from the [GitHub Releases page](https://github.com/sondr3ka-ops/calorie-tracker/releases).
@@ -38,7 +35,7 @@ A Windows desktop calorie and nutrition tracker built with Python and PySide6.
 5. Run `run_tracker.bat`.
 
 ## Privacy
-Never commit `calorie_tracker.db`, `garmin_api_key.dpapi`, or personal meal photos. These files are local private data and are excluded from release packages.
+Never commit `calorie_tracker.db`, `garmin_api_key.dpapi`, or personal meal photos. These files are excluded from release packages.
 
 ## Verification
-Python syntax compilation, ZIP integrity, and a small statistics SQL smoke test passed. PySide6 was not installed in the build environment, so the Windows GUI and live Open Food Facts/Garmin integrations require testing on Windows.
+Python syntax compilation and ZIP integrity checks passed. The Windows GUI and live Open Food Facts suggestions still require testing on Windows.
