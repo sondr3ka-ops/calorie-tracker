@@ -1,4 +1,4 @@
-# Daily Nutrition Tracker — 4.0.0-alpha14.1
+# Daily Nutrition Tracker — 4.0.0-alpha15
 
 A Windows desktop calorie and nutrition tracker built with Python and PySide6.
 
@@ -11,12 +11,10 @@ A Windows desktop calorie and nutrition tracker built with Python and PySide6.
 - Garmin Connect integration for steps and active calories
 - GitHub Releases updater
 
-## Alpha14.1 changes
-- Reworked Energy Summary layout to keep calorie rings and macro bars managed together.
-- Breakfast, Lunch, Dinner and Snack use resizable panels with wrapped text.
-- Saved recipes added to the diary retain their recipe name and ingredient details.
-- Food Database columns can be resized to reveal full food and brand names.
-- Fixed alpha revision ordering in the built-in update checker, so alpha14.1 is newer than alpha14.
+## Alpha15
+- Carries forward the Alpha14.1 dashboard, meal-card, recipe-display and resizable Food Database column improvements.
+- Uses the simple `alpha15` version label so the older Alpha14 updater can recognise it and offer the update.
+- The updated version checker continues to compare later alpha revisions.
 
 ## Installation
 1. Download the ZIP from the [GitHub Releases page](https://github.com/sondr3ka-ops/calorie-tracker/releases).
@@ -26,7 +24,7 @@ A Windows desktop calorie and nutrition tracker built with Python and PySide6.
 5. Run `run_tracker.bat`.
 
 ## Privacy
-Do not commit `calorie_tracker.db`, `garmin_api_key.dpapi`, or personal meal photos. The repository's `.gitignore` excludes these local files. Release packages do not include your personal database or Garmin key.
+Never commit `calorie_tracker.db`, `garmin_api_key.dpapi`, or personal meal photos. These are local private files and are excluded from release packages.
 
 ## Verification
-The Python source passed syntax compilation and the install ZIP was checked for its contents. The Windows GUI and live Garmin sync still require testing on Windows.
+The Python source passed syntax compilation and the ZIP was checked for its contents. The Windows GUI and live Garmin sync still require testing on Windows.
