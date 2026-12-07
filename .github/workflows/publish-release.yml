@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "release-assets/*alpha*.zip"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,13 +18,21 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Find uploaded alpha package
+      - name: Find alpha package
         id: package
         shell: bash
         run: |
-          PACKAGE="$(git diff-tree --no-commit-id --name-only -r "${GITHUB_SHA}" | grep -Ei '^release-assets/.*alpha[0-9]+(_[0-9]+)?[^/]*\.zip$' | head -n 1)"
+          PACKAGE=""
+          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
+            PACKAGE="$(git diff-tree --no-commit-id --name-only -r "${GITHUB_SHA}" | grep -Ei '^release-assets/.*alpha[0-9]+(_[0-9]+)?[^/]*\.zip$' | head -n 1)"
+          fi
+
           if [ -z "$PACKAGE" ]; then
-            echo "No alpha ZIP was changed in this commit."
+            PACKAGE="$(find release-assets -maxdepth 1 -type f -regextype posix-extended -iregex '.*alpha[0-9]+(_[0-9]+)?.*\.zip' | sort -V | tail -n 1)"
+          fi
+
+          if [ -z "$PACKAGE" ]; then
+            echo "No alpha ZIP found in release-assets."
             exit 1
           fi
 
@@ -44,7 +53,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PACKAGE: ${{ steps.package.outputs.package }}
           VERSION: ${{ steps.package.outputs.version }}
-          FILENAME: ${{ steps.package.outputs.filename }}
         shell: bash
         run: |
           TAG="v4.0.0-alpha${VERSION}"
