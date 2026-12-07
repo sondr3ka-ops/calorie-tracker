@@ -23,17 +23,9 @@ jobs:
         id: package
         shell: bash
         run: |
-          PACKAGE=""
-          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
-            PACKAGE="$(git show --format= --name-only "${GITHUB_SHA}" | grep -Ei '^release-assets/.*alpha[0-9]+(_[0-9]+)?[^/]*\.zip$' | head -n 1 || true)"
-          fi
-
-          if [ -z "$PACKAGE" ]; then
-            PACKAGE="release-assets/calorie_tracker_v4_0_0_alpha24_food_diary_dashboard_progress.zip"
-          fi
-
-          if [ -z "$PACKAGE" ]; then
-            echo "No alpha ZIP found in release-assets."
+          PACKAGE="release-assets/calorie_tracker_v4_0_0_alpha24_food_diary_dashboard_progress.zip"
+          if [ ! -f "$PACKAGE" ]; then
+            echo "Alpha24 ZIP not found: $PACKAGE"
             exit 1
           fi
 
